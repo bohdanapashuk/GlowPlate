@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GlowPlate — Your PCOS food companion</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500&family=Lora:ital,wght@0,500;1,400&display=swap" rel="stylesheet">
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'DM Sans', system-ui, sans-serif; background: #FAF9F6; color: #2C2C2A; min-height: 100vh; }
+
+.container { max-width: 660px; margin: 0 auto; padding: 2.5rem 1.5rem 4rem; }
+
+.logo { font-family: 'Lora', Georgia, serif; font-size: 26px; font-weight: 500; color: #2C2C2A; letter-spacing: -0.02em; }
+.logo em { font-style: italic; color: #0F6E56; }
+.tagline { font-size: 13px; color: #888780; margin-top: 4px; margin-bottom: 2rem; line-height: 1.6; }
+
+.card { background: white; border: 1px solid #E8E6DF; border-radius: 16px; padding: 1.5rem; margin-bottom: 1.25rem; }
+
+.how-label { font-size: 13px; color: #444441; font-weight: 500; margin-bottom: 10px; }
+.feeling-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 1.25rem; }
+.feeling-btn {
+  padding: 7px 14px; border: 1px solid #E8E6DF; border-radius: 100px;
+  font-size: 13px; font-family: inherit; background: white; color: #444441;
+  cursor: pointer; transition: all 0.15s;
+}
+.feeling-btn:hover { border-color: #0F6E56; color: #0F6E56; }
+.feeling-btn.selected { background: #E1F5EE; border-color: #0F6E56; color: #085041; }
+
+.divider-soft { border: none; border-top: 1px solid #F1EFE8; margin: 1.25rem 0; }
+
+.input-label { font-size: 13px; color: #444441; font-weight: 500; margin-bottom: 8px; }
+.input-hint { font-size: 12px; color: #888780; margin-bottom: 10px; line-height: 1.5; }
+textarea {
+  width: 100%; min-height: 70px; resize: none;
+  border: 1px solid #E8E6DF; border-radius: 10px;
+  padding: 12px 14px; font-size: 14px; font-family: inherit;
+  color: #2C2C2A; background: #FAF9F6; line-height: 1.5; outline: none;
+}
+textarea:focus { border-color: #0F6E56; }
+textarea::placeholder { color: #B4B2A9; }
+
+.btn-main {
+  width: 100%; margin-top: 10px; padding: 12px;
+  background: #0F6E56; color: white; border: none;
+  border-radius: 10px; font-family: inherit; font-size: 14px; font-weight: 500;
+  cursor: pointer; transition: background 0.15s;
+}
+.btn-main:hover { background: #085041; }
+.btn-main:disabled { background: #B4B2A9; cursor: default; }
+
+.examples { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.ex-chip {
+  padding: 5px 12px; border: 1px solid #E8E6DF; border-radius: 100px;
+  font-size: 12px; font-family: inherit; color: #888780;
+  background: white; cursor: pointer; transition: all 0.15s;
+}
+.ex-chip:hover { border-color: #0F6E56; color: #0F6E56; }
+
+/* Response styles */
+.response-block { margin-bottom: 1.25rem; }
+.response-section-title { font-size: 11px; font-weight: 500; color: #888780; text-transform: uppercase; letter-spacing: 0.07em; margin-bottom: 10px; }
+
+.insight-text { font-size: 14px; line-height: 1.8; color: #2C2C2A; }
+
+.additions { display: flex; flex-direction: column; gap: 8px; }
+.addition-item {
+  display: flex; align-items: flex-start; gap: 12px;
+  padding: 12px 14px; background: #E1F5EE; border-radius: 10px;
+  font-size: 13px; color: #085041; line-height: 1.5;
+}
+.addition-dot { width: 6px; height: 6px; border-radius: 50%; background: #0F6E56; flex-shrink: 0; margin-top: 6px; }
+
+.understand-items { display: flex; flex-direction: column; gap: 8px; }
+.understand-item {
+  padding: 12px 14px; background: #FAF9F6; border-radius: 10px; border: 1px solid #E8E6DF;
+  font-size: 13px; color: #444441; line-height: 1.6;
+}
+.understand-item strong { color: #2C2C2A; font-weight: 500; }
+
+.affirm {
+  padding: 14px 16px; background: #F1EFE8; border-radius: 10px;
+  font-size: 14px; color: #444441; line-height: 1.7; font-family: 'Lora', Georgia, serif; font-style: italic;
+}
+
+/* Loading */
+.loading { padding: 2rem; text-align: center; font-size: 14px; color: #888780; }
+.dots span { animation: blink 1.2s infinite; opacity: 0; }
+.dots span:nth-child(2) { animation-delay: .2s; }
+.dots span:nth-child(3) { animation-delay: .4s; }
+@keyframes blink { 0%,80%,100%{opacity:0}40%{opacity:1} }
+
+.error-msg { color: #993C1D; font-size: 14px; padding: 1rem; text-align: center; }
+
+/* Empty state */
+.empty-state { text-align: center; padding: 2rem 1rem; }
+.empty-text { font-size: 14px; color: #888780; line-height: 1.6; }
+
+/* Footer nudge */
+.footer-note {
+  margin-top: 2rem; padding: 14px 16px;
+  border: 1px solid #E8E6DF; border-radius: 12px;
+  font-size: 12px; color: #888780; line-height: 1.6;
+}
+.footer-note a { color: #0F6E56; text-decoration: none; }
+
+/* Learn more prompts */
+.learn-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 1.5rem; }
+.learn-btn {
+  padding: 7px 13px; border: 1px solid #E8E6DF; border-radius: 8px;
+  background: white; font-family: inherit; font-size: 12px; color: #444441;
+  cursor: pointer; transition: all 0.15s;
+}
+.learn-btn:hover { border-color: #0F6E56; color: #0F6E56; }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <div class="logo">Glow<em>Plate</em></div>
+  <div class="tagline">A gentle food companion for people with PCOS — focused on nourishment, energy, and how you feel.</div>
+
+  <div class="card">
+    <div class="how-label">How are you feeling today?</div>
+    <div class="feeling-row" id="feelingRow">
+      <button class="feeling-btn" onclick="toggleFeeling(this, 'low energy')">Low energy</button>
+      <button class="feeling-btn" onclick="toggleFeeling(this, 'bloated')">Bloated</button>
+      <button class="feeling-btn" onclick="toggleFeeling(this, 'brain fog')">Brain fog</button>
+      <button class="feeling-btn" onclick="toggleFeeling(this, 'good')">Feeling good</button>
+      <button class="feeling-btn" onclick="toggleFeeling(this, 'stressed')">Stressed</button>
+      <button class="feeling-btn" onclick="toggleFeeling(this, 'craving sweets')">Craving sweets</button>
+    </div>
+
+    <div class="divider-soft"></div>
+
+    <div class="input-label">What are you eating or planning to eat?</div>
+    <div class="input-hint">No detail is too small — this helps me give you something actually useful. You don't need to be precise; "a big bowl of pasta" is just fine.</div>
+    <textarea id="meal" placeholder="e.g. 'pasta with tomato sauce and some bread' or 'not sure yet, maybe cereal'"></textarea>
+    <button class="btn-main" id="abtn" onclick="run()">Tell me about this meal</button>
+
+    <div class="examples">
+      <button class="ex-chip" onclick="tryEx('Greek yogurt with berries and granola')">Greek yogurt + berries</button>
+      <button class="ex-chip" onclick="tryEx('Pasta with tomato sauce and garlic bread')">Pasta + garlic bread</button>
+      <button class="ex-chip" onclick="tryEx('Grilled salmon with quinoa and broccoli')">Salmon + quinoa</button>
+      <button class="ex-chip" onclick="tryEx('Cereal with oat milk and a banana')">Cereal + banana</button>
+    </div>
+  </div>
+
+  <div id="result">
+    <div class="empty-state">
+      <div class="empty-text">Your response will appear here.<br>No judgement — just information that helps you feel your best.</div>
+    </div>
+  </div>
+
+  <div class="learn-row">
+    <button class="learn-btn" onclick="openPrompt('Can you explain how blood sugar and PCOS are connected, in plain language?')">How does blood sugar affect PCOS?</button>
+    <button class="learn-btn" onclick="openPrompt('What does eating for energy stability mean for someone with PCOS?')">Eating for steady energy</button>
+    <button class="learn-btn" onclick="openPrompt('What are some easy, satisfying PCOS-friendly meals that don\'t feel restrictive?')">Easy PCOS-friendly meals</button>
+  </div>
+
+  <div class="footer-note">
+    GlowPlate is for general information only and is not a substitute for medical or dietetic advice. If you have a complex relationship with food or are working with an eating disorder, please speak with a professional who can support you — you deserve personalised care.
+  </div>
+
+</div>
+
+<script>
+let selectedFeelings = [];
+
+function toggleFeeling(btn, label) {
+  if (btn.classList.contains('selected')) {
+    btn.classList.remove('selected');
+    selectedFeelings = selectedFeelings.filter(f => f !== label);
+  } else {
+    btn.classList.add('selected');
+    selectedFeelings.push(label);
+  }
+}
+
+function tryEx(text) {
+  document.getElementById('meal').value = text;
+  run();
+}
+
+function openPrompt(msg) {
+  alert('In the Claude.ai version, this would open a conversation about:\n\n"' + msg + '"');
+}
+
+async function run() {
+  const meal = document.getElementById('meal').value.trim();
+  if (!meal) return;
+  const btn = document.getElementById('abtn');
+  btn.disabled = true;
+  btn.textContent = 'Thinking…';
+
+  const feelingContext = selectedFeelings.length > 0
+    ? `The person is currently feeling: ${selectedFeelings.join(', ')}.`
+    : 'No feelings selected.';
+
+  document.getElementById('result').innerHTML = '<div class="loading">Putting this together<span class="dots"><span>.</span><span>.</span><span>.</span></span></div>';
+
+  const systemPrompt = `You are a warm, non-judgmental PCOS nutrition companion trained in Health at Every Size principles and eating disorder-informed care. Your role is to gently educate — never to evaluate, score, or imply that any food is forbidden or bad.
+
+STRICT RULES:
+- Never use language like "avoid", "bad", "unhealthy", "junk", "cheat", "clean", "too much", "limit", or "watch out for"
+- Never score or rate meals
+- Never suggest removing foods — only additions or alternatives framed as options
+- Focus on how food affects energy, mood, hormones, and PCOS symptoms — not weight
+- Validate that all meals are okay. Meet people where they are.
+- If the person is experiencing a PCOS symptom (like cravings or brain fog), connect the food to that gently
+- Frame additions as "could support you" not "you should add"
+
+Respond ONLY with valid compact JSON, no markdown, no preamble. Schema:
+{
+  "connection": "2-3 warm sentences explaining how this meal relates to PCOS and how the person is feeling today. Acknowledge that eating this food is completely fine.",
+  "howItHelps": ["2-3 short strings: specific ways this meal or its components can support PCOS"],
+  "additions": [{"what": "short addition idea", "why": "one sentence — how it could help with their current symptoms or PCOS in general"}],
+  "understand": [{"topic": "short topic", "explanation": "one clear sentence of PCOS education connected to this meal"}],
+  "affirmation": "One warm, non-patronising sentence centred on nourishing your body — e.g. about how feeding yourself is an act of care, or how every meal is a chance to give your body what it needs. Never mention hunger, cravings, or willpower."
+}
+
+Keep additions to 1-2 max, and only suggest them if genuinely relevant. Never frame them as corrections.`;
+
+  try {
+    const res = await fetch('https://api.anthropic.com/v1/messages', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        model: 'claude-sonnet-4-20250514',
+        max_tokens: 1000,
+        system: systemPrompt,
+        messages: [{
+          role: 'user',
+          content: `Meal: ${meal}\n${feelingContext}`
+        }]
+      })
+    });
+    const data = await res.json();
+    const txt = data.content.map(b => b.text || '').join('');
+    const d = JSON.parse(txt.replace(/```json|```/g, '').trim());
+    renderResult(d);
+  } catch (e) {
+    document.getElementById('result').innerHTML = '<div class="error-msg">Something went wrong — please try again.</div>';
+    console.error(e);
+  }
+
+  btn.disabled = false;
+  btn.textContent = 'Tell me about this meal';
+}
+
+function renderResult(d) {
+  const additions = (d.additions || []).map(a =>
+    `<div class="addition-item"><div class="addition-dot"></div><div><strong>${a.what}</strong> — ${a.why}</div></div>`
+  ).join('');
+
+  const understand = (d.understand || []).map(u =>
+    `<div class="understand-item"><strong>${u.topic}:</strong> ${u.explanation}</div>`
+  ).join('');
+
+  document.getElementById('result').innerHTML = `
+    <div class="card">
+      <div class="response-block">
+        <div class="insight-text">${d.connection}</div>
+      </div>
+
+      ${d.howItHelps && d.howItHelps.length ? `
+      <div class="divider-soft"></div>
+      <div class="response-block">
+        <div class="response-section-title">How this can support you</div>
+        <div class="understand-items">${d.howItHelps.map(h => `<div class="understand-item">${h}</div>`).join('')}</div>
+      </div>` : ''}
+
+      ${additions ? `
+      <div class="divider-soft"></div>
+      <div class="response-block">
+        <div class="response-section-title">Something that could help</div>
+        <div class="additions">${additions}</div>
+      </div>` : ''}
+
+      ${understand ? `
+      <div class="divider-soft"></div>
+      <div class="response-block">
+        <div class="response-section-title">A little PCOS context</div>
+        <div class="understand-items">${understand}</div>
+      </div>` : ''}
+
+      ${d.affirmation ? `
+      <div class="divider-soft"></div>
+      <div class="affirm">${d.affirmation}</div>` : ''}
+    </div>
+  `;
+}
+</script>
+</body>
+</html>
