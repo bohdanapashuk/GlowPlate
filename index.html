@@ -4,117 +4,206 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>GlowPlate — Your PCOS food companion</title>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500&family=Lora:ital,wght@0,500;1,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,500;1,400;1,500&display=swap" rel="stylesheet">
+<link href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@400,500&display=swap" rel="stylesheet">
 <style>
 * { box-sizing: border-box; margin: 0; padding: 0; }
-body { font-family: 'DM Sans', system-ui, sans-serif; background: #FAF9F6; color: #2C2C2A; min-height: 100vh; }
+body { font-family: 'Cabinet Grotesk', system-ui, sans-serif; background: #FBF7F9; color: #3D2535; min-height: 100vh; position: relative; overflow-x: hidden; }
+.bg-layer { position: fixed; inset: 0; pointer-events: none; z-index: 0; }
+.bg-layer svg { position: absolute; }
+.container { position: relative; z-index: 1; max-width: 660px; margin: 0 auto; padding: 2.5rem 1.5rem 4rem; }
 
-.container { max-width: 660px; margin: 0 auto; padding: 2.5rem 1.5rem 4rem; }
+.logo { font-family: 'Fraunces', Georgia, serif; font-size: 28px; font-weight: 500; color: #3D2535; letter-spacing: -0.02em; }
+.logo em { font-style: italic; color: #9B6B8A; }
+.tagline { font-size: 13px; color: #9C7D8E; margin-top: 4px; margin-bottom: 2rem; line-height: 1.6; }
 
-.logo { font-family: 'Lora', Georgia, serif; font-size: 26px; font-weight: 500; color: #2C2C2A; letter-spacing: -0.02em; }
-.logo em { font-style: italic; color: #0F6E56; }
-.tagline { font-size: 13px; color: #888780; margin-top: 4px; margin-bottom: 2rem; line-height: 1.6; }
+.card { background: #FFFBFD; border: 1px solid #EDD9E5; border-radius: 18px; padding: 1.5rem; margin-bottom: 1.25rem; }
 
-.card { background: white; border: 1px solid #E8E6DF; border-radius: 16px; padding: 1.5rem; margin-bottom: 1.25rem; }
-
-.how-label { font-size: 13px; color: #444441; font-weight: 500; margin-bottom: 10px; }
+.how-label { font-size: 13px; color: #3D2535; font-weight: 500; margin-bottom: 10px; }
 .feeling-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 1.25rem; }
 .feeling-btn {
-  padding: 7px 14px; border: 1px solid #E8E6DF; border-radius: 100px;
-  font-size: 13px; font-family: inherit; background: white; color: #444441;
+  padding: 7px 14px; border: 1px solid #EDD9E5; border-radius: 100px;
+  font-size: 13px; font-family: inherit; background: white; color: #6B4558;
   cursor: pointer; transition: all 0.15s;
 }
-.feeling-btn:hover { border-color: #0F6E56; color: #0F6E56; }
-.feeling-btn.selected { background: #E1F5EE; border-color: #0F6E56; color: #085041; }
+.feeling-btn:hover { border-color: #9B6B8A; color: #9B6B8A; }
+.feeling-btn.selected { background: #F5E6EF; border-color: #9B6B8A; color: #6B3557; }
 
-.divider-soft { border: none; border-top: 1px solid #F1EFE8; margin: 1.25rem 0; }
+.divider-soft { border: none; border-top: 1px solid #F2E4EB; margin: 1.25rem 0; }
 
-.input-label { font-size: 13px; color: #444441; font-weight: 500; margin-bottom: 8px; }
-.input-hint { font-size: 12px; color: #888780; margin-bottom: 10px; line-height: 1.5; }
+.input-label { font-size: 13px; color: #3D2535; font-weight: 500; margin-bottom: 8px; }
+.input-hint { font-size: 12px; color: #9C7D8E; margin-bottom: 10px; line-height: 1.5; }
 textarea {
   width: 100%; min-height: 70px; resize: none;
-  border: 1px solid #E8E6DF; border-radius: 10px;
+  border: 1px solid #EDD9E5; border-radius: 10px;
   padding: 12px 14px; font-size: 14px; font-family: inherit;
-  color: #2C2C2A; background: #FAF9F6; line-height: 1.5; outline: none;
+  color: #3D2535; background: #FBF7F9; line-height: 1.5; outline: none;
 }
-textarea:focus { border-color: #0F6E56; }
-textarea::placeholder { color: #B4B2A9; }
+textarea:focus { border-color: #9B6B8A; }
+textarea::placeholder { color: #C9A8BB; }
 
 .btn-main {
   width: 100%; margin-top: 10px; padding: 12px;
-  background: #0F6E56; color: white; border: none;
+  background: #9B6B8A; color: white; border: none;
   border-radius: 10px; font-family: inherit; font-size: 14px; font-weight: 500;
   cursor: pointer; transition: background 0.15s;
 }
-.btn-main:hover { background: #085041; }
-.btn-main:disabled { background: #B4B2A9; cursor: default; }
+.btn-main:hover { background: #7D5470; }
+.btn-main:disabled { background: #C9A8BB; cursor: default; }
 
 .examples { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
 .ex-chip {
-  padding: 5px 12px; border: 1px solid #E8E6DF; border-radius: 100px;
-  font-size: 12px; font-family: inherit; color: #888780;
+  padding: 5px 12px; border: 1px solid #EDD9E5; border-radius: 100px;
+  font-size: 12px; font-family: inherit; color: #9C7D8E;
   background: white; cursor: pointer; transition: all 0.15s;
 }
-.ex-chip:hover { border-color: #0F6E56; color: #0F6E56; }
+.ex-chip:hover { border-color: #9B6B8A; color: #9B6B8A; }
 
-/* Response styles */
 .response-block { margin-bottom: 1.25rem; }
-.response-section-title { font-size: 11px; font-weight: 500; color: #888780; text-transform: uppercase; letter-spacing: 0.07em; margin-bottom: 10px; }
+.response-section-title { font-size: 11px; font-weight: 500; color: #9C7D8E; text-transform: uppercase; letter-spacing: 0.07em; margin-bottom: 10px; }
 
-.insight-text { font-size: 14px; line-height: 1.8; color: #2C2C2A; }
+.insight-text { font-size: 14px; line-height: 1.8; color: #3D2535; }
 
 .additions { display: flex; flex-direction: column; gap: 8px; }
 .addition-item {
   display: flex; align-items: flex-start; gap: 12px;
-  padding: 12px 14px; background: #E1F5EE; border-radius: 10px;
-  font-size: 13px; color: #085041; line-height: 1.5;
+  padding: 12px 14px; background: #F5E6EF; border-radius: 10px;
+  font-size: 13px; color: #6B3557; line-height: 1.5;
 }
-.addition-dot { width: 6px; height: 6px; border-radius: 50%; background: #0F6E56; flex-shrink: 0; margin-top: 6px; }
+.addition-dot { width: 6px; height: 6px; border-radius: 50%; background: #9B6B8A; flex-shrink: 0; margin-top: 6px; }
 
 .understand-items { display: flex; flex-direction: column; gap: 8px; }
 .understand-item {
-  padding: 12px 14px; background: #FAF9F6; border-radius: 10px; border: 1px solid #E8E6DF;
-  font-size: 13px; color: #444441; line-height: 1.6;
+  padding: 12px 14px; background: #FBF7F9; border-radius: 10px; border: 1px solid #EDD9E5;
+  font-size: 13px; color: #6B4558; line-height: 1.6;
 }
-.understand-item strong { color: #2C2C2A; font-weight: 500; }
+.understand-item strong { color: #3D2535; font-weight: 500; }
 
 .affirm {
-  padding: 14px 16px; background: #F1EFE8; border-radius: 10px;
-  font-size: 14px; color: #444441; line-height: 1.7; font-family: 'Lora', Georgia, serif; font-style: italic;
+  padding: 16px 18px; background: #F5E6EF; border-radius: 12px;
+  font-size: 15px; color: #6B3557; line-height: 1.75;
+  font-family: 'Fraunces', Georgia, serif; font-style: italic;
 }
 
-/* Loading */
-.loading { padding: 2rem; text-align: center; font-size: 14px; color: #888780; }
+.loading { padding: 2rem; text-align: center; font-size: 14px; color: #9C7D8E; }
 .dots span { animation: blink 1.2s infinite; opacity: 0; }
 .dots span:nth-child(2) { animation-delay: .2s; }
 .dots span:nth-child(3) { animation-delay: .4s; }
 @keyframes blink { 0%,80%,100%{opacity:0}40%{opacity:1} }
 
-.error-msg { color: #993C1D; font-size: 14px; padding: 1rem; text-align: center; }
+.error-msg { color: #7D2020; font-size: 14px; padding: 1rem; text-align: center; }
 
-/* Empty state */
 .empty-state { text-align: center; padding: 2rem 1rem; }
-.empty-text { font-size: 14px; color: #888780; line-height: 1.6; }
+.empty-text { font-size: 14px; color: #9C7D8E; line-height: 1.6; }
 
-/* Footer nudge */
 .footer-note {
   margin-top: 2rem; padding: 14px 16px;
-  border: 1px solid #E8E6DF; border-radius: 12px;
-  font-size: 12px; color: #888780; line-height: 1.6;
+  border: 1px solid #EDD9E5; border-radius: 12px;
+  font-size: 12px; color: #9C7D8E; line-height: 1.6;
 }
-.footer-note a { color: #0F6E56; text-decoration: none; }
+.footer-note a { color: #9B6B8A; text-decoration: none; }
 
-/* Learn more prompts */
 .learn-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 1.5rem; }
 .learn-btn {
-  padding: 7px 13px; border: 1px solid #E8E6DF; border-radius: 8px;
-  background: white; font-family: inherit; font-size: 12px; color: #444441;
+  padding: 7px 13px; border: 1px solid #EDD9E5; border-radius: 8px;
+  background: white; font-family: inherit; font-size: 12px; color: #6B4558;
   cursor: pointer; transition: all 0.15s;
 }
-.learn-btn:hover { border-color: #0F6E56; color: #0F6E56; }
+.learn-btn:hover { border-color: #9B6B8A; color: #9B6B8A; }
 </style>
 </head>
 <body>
+
+<div class="bg-layer" aria-hidden="true">
+
+  <!-- strawberry top-left -->
+  <svg width="54" height="62" style="top:4%;left:2%;opacity:0.12;transform:rotate(-15deg)" viewBox="0 0 54 62" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M27 8 C10 8 2 22 2 34 C2 48 12 58 27 58 C42 58 52 48 52 34 C52 22 44 8 27 8Z" fill="#9B6B8A"/>
+    <path d="M27 8 C24 2 18 0 18 0 C20 4 22 6 22 8" fill="#6B3557"/>
+    <path d="M27 8 C30 2 34 0 36 0 C34 4 31 6 30 8" fill="#6B3557"/>
+    <circle cx="18" cy="30" r="2" fill="#EDD9E5"/>
+    <circle cx="27" cy="24" r="2" fill="#EDD9E5"/>
+    <circle cx="35" cy="33" r="2" fill="#EDD9E5"/>
+    <circle cx="22" cy="42" r="2" fill="#EDD9E5"/>
+    <circle cx="32" cy="44" r="2" fill="#EDD9E5"/>
+  </svg>
+
+  <!-- blueberry cluster top-right -->
+  <svg width="70" height="50" style="top:3%;right:3%;opacity:0.11;transform:rotate(12deg)" viewBox="0 0 70 50" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <circle cx="15" cy="30" r="13" fill="#9B6B8A"/>
+    <circle cx="35" cy="22" r="13" fill="#7D5470"/>
+    <circle cx="55" cy="30" r="13" fill="#9B6B8A"/>
+    <circle cx="25" cy="14" r="10" fill="#7D5470"/>
+    <circle cx="45" cy="14" r="10" fill="#9B6B8A"/>
+    <path d="M15 17 Q15 12 20 13" stroke="#EDD9E5" stroke-width="1.5" stroke-linecap="round" fill="none"/>
+    <path d="M35 9 Q35 4 40 5" stroke="#EDD9E5" stroke-width="1.5" stroke-linecap="round" fill="none"/>
+    <path d="M55 17 Q55 12 60 13" stroke="#EDD9E5" stroke-width="1.5" stroke-linecap="round" fill="none"/>
+  </svg>
+
+  <!-- bowl with fruit left-side middle -->
+  <svg width="72" height="58" style="top:30%;left:1%;opacity:0.10;transform:rotate(8deg)" viewBox="0 0 72 58" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M4 22 Q4 52 36 52 Q68 52 68 22 Z" fill="#9B6B8A"/>
+    <path d="M2 22 Q2 18 36 18 Q70 18 70 22" stroke="#7D5470" stroke-width="3" stroke-linecap="round" fill="none"/>
+    <ellipse cx="24" cy="20" rx="7" ry="5" fill="#EDD9E5" opacity="0.6"/>
+    <ellipse cx="38" cy="18" rx="6" ry="4" fill="#C9A8BB" opacity="0.6"/>
+    <ellipse cx="50" cy="20" rx="7" ry="5" fill="#EDD9E5" opacity="0.6"/>
+  </svg>
+
+  <!-- cherry pair right mid -->
+  <svg width="52" height="68" style="top:28%;right:2%;opacity:0.11;transform:rotate(-10deg)" viewBox="0 0 52 68" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M16 8 Q20 2 26 6 Q32 2 36 8" stroke="#7D5470" stroke-width="2" stroke-linecap="round" fill="none"/>
+    <line x1="16" y1="8" x2="10" y2="30" stroke="#7D5470" stroke-width="2" stroke-linecap="round"/>
+    <line x1="36" y1="8" x2="42" y2="30" stroke="#7D5470" stroke-width="2" stroke-linecap="round"/>
+    <circle cx="10" cy="44" r="14" fill="#9B6B8A"/>
+    <circle cx="42" cy="44" r="10" fill="#7D5470"/>
+    <circle cx="6" cy="40" r="3" fill="#EDD9E5" opacity="0.5"/>
+    <circle cx="38" cy="40" r="2.5" fill="#EDD9E5" opacity="0.5"/>
+  </svg>
+
+  <!-- banana slice bottom-left -->
+  <svg width="60" height="60" style="bottom:22%;left:2%;opacity:0.09;transform:rotate(20deg)" viewBox="0 0 60 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <circle cx="30" cy="30" r="27" fill="#C9A8BB"/>
+    <circle cx="30" cy="30" r="20" fill="#EDD9E5"/>
+    <path d="M30 10 Q42 18 42 30 Q42 42 30 50 Q18 42 18 30 Q18 18 30 10Z" fill="#9B6B8A" opacity="0.4"/>
+    <circle cx="30" cy="30" r="5" fill="#9B6B8A" opacity="0.5"/>
+  </svg>
+
+  <!-- passion fruit bottom-right -->
+  <svg width="58" height="58" style="bottom:18%;right:1%;opacity:0.10;transform:rotate(-8deg)" viewBox="0 0 58 58" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <circle cx="29" cy="29" r="27" fill="#7D5470"/>
+    <circle cx="29" cy="29" r="21" fill="#EDD9E5" opacity="0.8"/>
+    <circle cx="29" cy="29" r="8" fill="#9B6B8A" opacity="0.6"/>
+    <line x1="29" y1="8" x2="29" y2="50" stroke="#9B6B8A" stroke-width="1" opacity="0.4"/>
+    <line x1="8" y1="29" x2="50" y2="29" stroke="#9B6B8A" stroke-width="1" opacity="0.4"/>
+    <line x1="14" y1="14" x2="44" y2="44" stroke="#9B6B8A" stroke-width="1" opacity="0.4"/>
+    <line x1="44" y1="14" x2="14" y2="44" stroke="#9B6B8A" stroke-width="1" opacity="0.4"/>
+    <circle cx="20" cy="22" r="3" fill="#9B6B8A" opacity="0.5"/>
+    <circle cx="36" cy="22" r="3" fill="#9B6B8A" opacity="0.5"/>
+    <circle cx="20" cy="36" r="3" fill="#9B6B8A" opacity="0.5"/>
+    <circle cx="36" cy="36" r="3" fill="#9B6B8A" opacity="0.5"/>
+  </svg>
+
+  <!-- small strawberry far-right -->
+  <svg width="36" height="42" style="top:12%;right:8%;opacity:0.09;transform:rotate(25deg)" viewBox="0 0 54 62" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M27 8 C10 8 2 22 2 34 C2 48 12 58 27 58 C42 58 52 48 52 34 C52 22 44 8 27 8Z" fill="#7D5470"/>
+    <path d="M27 8 C24 2 18 0 18 0 C20 4 22 6 22 8" fill="#6B3557"/>
+    <path d="M27 8 C30 2 34 0 36 0 C34 4 31 6 30 8" fill="#6B3557"/>
+    <circle cx="20" cy="32" r="2.5" fill="#EDD9E5"/>
+    <circle cx="30" cy="26" r="2.5" fill="#EDD9E5"/>
+    <circle cx="34" cy="40" r="2.5" fill="#EDD9E5"/>
+  </svg>
+
+  <!-- tiny blueberries bottom -->
+  <svg width="40" height="30" style="bottom:8%;left:15%;opacity:0.08;transform:rotate(-5deg)" viewBox="0 0 40 30" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <circle cx="8" cy="18" r="8" fill="#9B6B8A"/>
+    <circle cx="22" cy="12" r="8" fill="#7D5470"/>
+    <circle cx="34" cy="20" r="7" fill="#9B6B8A"/>
+    <path d="M8 10 Q8 6 12 7" stroke="#EDD9E5" stroke-width="1.2" stroke-linecap="round" fill="none"/>
+    <path d="M22 4 Q22 0 26 1" stroke="#EDD9E5" stroke-width="1.2" stroke-linecap="round" fill="none"/>
+  </svg>
+
+</div>
+
 <div class="container">
 
   <div class="logo">Glow<em>Plate</em></div>
